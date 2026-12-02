@@ -2,7 +2,7 @@
 
 ### Scott Baker · aimozart
 
-**Forward-Deployed AI Engineer: agentic systems with guardrails, evaluation and signed audit trails · IT, security and regulated data** · 12+ years in enterprise IT, security and compliance
+**AI Engineer / Orchestrator: agentic systems with guardrails, evaluation and signed audit trails · IT, security and regulated data** · 12+ years in enterprise IT, security and compliance
 
 `Databricks Certified Associate Developer for Apache Spark (Scala)` · `AWS Solutions Architect – Associate` · `SCCM Administration certificate`
 
@@ -33,7 +33,7 @@ The sections below are earlier work: defensive security, threat hunting and Entr
 
 ### ⚡ Start here: 10 things worth your time (each one is a click)
 
-1. **[Paxel builder report and the public record behind it](https://github.com/aimozart/entropa-public/blob/rust-archive/PAXEL_CHAT_LOG.md)**: an independent analysis of my AI-orchestrated engineering. It credits production-proof discipline and steering AI at the architecture level, and the thread shows me challenging its findings with evidence until it agreed.
+1. **[Paxel builder report](https://paxel.ycombinator.com/results/jfx4jvdi)**: an independent analysis of my AI-orchestrated engineering. It credits production-proof discipline and steering AI at the architecture level.
 2. **[Auditing the auditor](https://github.com/aimozart/entropa-public/blob/rust-archive/ANALYSIS_NOTES.md)**: documented blind spots of automated review, each with a command anyone can run to check.
 3. **[Official NIST FIPS-204 (ML-DSA) known-answer tests](https://github.com/aimozart/entropa-public/blob/rust-archive/crates/core/tests/nist_kat.rs)**: standard test vectors verified byte for byte.
 4. **[A public incident log](https://github.com/aimozart/entropa-public/blob/rust-archive/OBSERVABILITY.md)**: every bug with its root cause next to the guardrail that now prevents it, including my own mistakes.
@@ -59,7 +59,7 @@ Studying and practicing, not yet claimed as professional experience: network thr
 ---
 ### How I work
 
-**Evidence over assertion.** I check my own claims and correct them in public. The record of that habit, including an over-claim I caught and fixed, is the [Paxel chat log](https://github.com/aimozart/entropa-public/blob/rust-archive/PAXEL_CHAT_LOG.md).
+**Evidence over assertion.** I check my own claims and correct them in public. The [results page](https://results.entropa.space) lists every failed bar next to the passes.
 
 **Test first, deterministic by default.** Forecast the outcome, pin every input, confirm a test fails for the stated reason before writing the code, then prove the result against the forecast.
 
@@ -89,7 +89,7 @@ Full history: [Résumé](https://entropa.space/hire).
 ---
 ### Open to
 
-**Remote or Phoenix** roles as a **Forward-Deployed AI Engineer**: taking agentic systems to production with guardrails, evaluation and signed audit trails, especially for healthcare and financial data where security and compliance matter. Full-time or contract. Phoenix, AZ.
+**Remote or Phoenix** roles as an **AI Engineer / Orchestrator**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Phoenix, AZ.
 
 **[→ Résumé + contact](https://entropa.space/hire)**
 
