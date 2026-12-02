@@ -31,16 +31,15 @@ Rust is the key to Entropa. Everything that makes a security decision or signs a
 ### Earlier work: security engineering and Entropa
 The sections below are earlier work: defensive security, threat hunting and Entropa, a post-quantum tamper-evident audit trail. They stay here because they show how I verify things.
 
-### ⚡ Start here: 10 things worth your time (each one is a click)
+### ⚡ Start here: 9 things worth your time (each one is a click)
 
-1. **[Paxel builder report](https://paxel.ycombinator.com/results/jfx4jvdi)**: an independent analysis of my AI-orchestrated engineering. It credits production-proof discipline and steering AI at the architecture level.
-2. **[Auditing the auditor](https://github.com/aimozart/entropa-public/blob/rust-archive/ANALYSIS_NOTES.md)**: documented blind spots of automated review, each with a command anyone can run to check.
-3. **[Official NIST FIPS-204 (ML-DSA) known-answer tests](https://github.com/aimozart/entropa-public/blob/rust-archive/crates/core/tests/nist_kat.rs)**: standard test vectors verified byte for byte.
-4. **[A public incident log](https://github.com/aimozart/entropa-public/blob/rust-archive/OBSERVABILITY.md)**: every bug with its root cause next to the guardrail that now prevents it, including my own mistakes.
-5. **[Verify it without trusting me](https://github.com/aimozart/entropa-public/blob/rust-archive/VERIFICATION.md)**: how to independently check a receipt, run against a live production receipt before it was written down.
-6. **[Secret-scanning gate](https://github.com/aimozart/entropa-public/blob/rust-archive/scripts/security/secret-scan.sh)** with the written policy in **[SECURITY.md](https://github.com/aimozart/entropa-public/blob/rust-archive/SECURITY.md)**: gitleaks before any public push.
-7. **[Automated pipelines](https://github.com/aimozart/entropa-public/tree/main/.github/workflows)**: CI, CodeQL, dependency review, Dependabot, and a CD workflow that deploys to GKE only after CI passes.
-8. **[Trusted Publisher on crates.io](https://github.com/aimozart/entropa-public/blob/rust-archive/.github/workflows/publish.yml)**: my Rust crates (**[entropa-core](https://crates.io/crates/entropa-core)**, **[entropa-node](https://crates.io/crates/entropa-node)**) publish through GitHub OIDC, so there is no long-lived token anywhere. Secretless by design.
+1. **[Auditing the auditor](https://github.com/aimozart/entropa-public/blob/rust-archive/ANALYSIS_NOTES.md)**: documented blind spots of automated review, each with a command anyone can run to check.
+2. **[Official NIST FIPS-204 (ML-DSA) known-answer tests](https://github.com/aimozart/entropa-public/blob/rust-archive/crates/core/tests/nist_kat.rs)**: standard test vectors verified byte for byte.
+3. **[A public incident log](https://github.com/aimozart/entropa-public/blob/rust-archive/OBSERVABILITY.md)**: every bug with its root cause next to the guardrail that now prevents it, including my own mistakes.
+4. **[Verify it without trusting me](https://github.com/aimozart/entropa-public/blob/rust-archive/VERIFICATION.md)**: how to independently check a receipt, run against a live production receipt before it was written down.
+5. **[Secret-scanning gate](https://github.com/aimozart/entropa-public/blob/rust-archive/scripts/security/secret-scan.sh)** with the written policy in **[SECURITY.md](https://github.com/aimozart/entropa-public/blob/rust-archive/SECURITY.md)**: gitleaks before any public push.
+6. **[Automated pipelines](https://github.com/aimozart/entropa-public/tree/main/.github/workflows)**: CI, CodeQL, dependency review, Dependabot, and a CD workflow that deploys to GKE only after CI passes.
+7. **[Trusted Publisher on crates.io](https://github.com/aimozart/entropa-public/blob/rust-archive/.github/workflows/publish.yml)**: my Rust crates (**[entropa-core](https://crates.io/crates/entropa-core)**, **[entropa-node](https://crates.io/crates/entropa-node)**) publish through GitHub OIDC, so there is no long-lived token anywhere. Secretless by design.
 9. **Kubernetes, observability and identity as code**: a **[Helm chart with autoscaling](https://github.com/aimozart/entropa-public/tree/main/helm/entropa)** for the Java (Spring Boot) microservices on GKE, the **[Prometheus, Loki, Tempo and Grafana configuration](https://github.com/aimozart/entropa-public/tree/main/observability)**, and the **[Keycloak OAuth2/JWT realm](https://github.com/aimozart/entropa-public/tree/main/security/keycloak)**.
 10. **Built on a $20-a-month AI plan, funded by a Google for Startups grant**: **[Entropa](https://entropa.space)** was built end to end by directing AI tools under rules I wrote (test first, forecast then prove): method over budget. Awarded a **Google for Startups Cloud Program grant ($2,000 in credits)**.
 
