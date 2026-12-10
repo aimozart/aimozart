@@ -2,7 +2,7 @@
 
 ### Scott Baker · aimozart
 
-**AI Engineer / Orchestrator: agentic systems with guardrails, evaluation and signed audit trails · IT, security and regulated data** · 12+ years in enterprise IT, security and compliance
+**AI Engineer – Security: agentic systems with guardrails, evaluation and signed audit trails · IT, security and regulated data** · 12+ years in enterprise IT, security and compliance
 
 `Databricks Certified Associate Developer for Apache Spark (Scala)` · `AWS Solutions Architect – Associate` · `SCCM Administration certificate`
 
@@ -10,70 +10,55 @@
 
 ---
 
-## Our mission: verify, don't trust
-AI systems are being trusted with decisions about people's money, health, work and safety, and almost no one outside the vendor can check what they did or why. I think that is dangerous. **[Entropa](https://entropa.space)** exists to make AI and LLM security, and tamper-evident, post-quantum-signed audit trails, **free and open for everyone**: tools that limit what an AI can read and send, and a signed record of every decision that anyone can verify for themselves, today and after quantum computers. I publish my results, including every failure ([results of record](https://results.entropa.space)), because public safety needs proof, not promises. Code: Apache-2.0, a full giveaway; I earn my living from setup, review, attack testing and training. [Code](https://github.com/aimozart/entropa-gate) · [Docs](https://docs.entropa.space)
+## Verify, don't trust
+AI systems are being trusted with decisions about people's money, health, work and safety, and almost no one outside the vendor can check what they did or why. I think that is dangerous. **[Entropa](https://entropa.space)** is my answer: tools that limit what an AI can read and send, and a post-quantum-signed, tamper-evident record of every decision that anyone can verify offline. It is free and open source, and I publish the results, including every failure, because public safety needs proof, not promises.
 
 ---
 
-### Now building in public
+### What I am building: Entropa Gate and Audit Trail
+Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail** records and proves. Status as of December 2026, stated plainly: a research prototype, no customer yet, no independent review yet.
 
-**Entropa Gate, free and open source.** [Entropa Gate](https://entropa.space) is a free Linux app that limits what an AI can read and send, asks a person to approve big actions, and keeps a signed, tamper-evident record of every decision that anyone can verify offline. The code is published under **Apache-2.0** at [entropa-gate](https://github.com/aimozart/entropa-gate) (a full giveaway; I earn my living from setup, architecture review, attack tests and training), with the documents and measurements already public: [docs](https://docs.entropa.space) and [results of record](https://results.entropa.space), failures included. Next to it I build, in Rust, a retrieval system over the standards (versioned, sealed, cited by clause). Everything is built stage by stage: a plan and a forecast first, red tests as their own commit, my own sealed tests written by someone other than the builder, then the measured result against the forecast. Failed bars are reported as failed.
+**Built, and tested on our own sealed sets**
+- **Gate:** a Cedar policy gate with signed human approvals for hard actions; signed access tokens and tiers with two-person change control; an Egress Guard rebuilt from pattern matching (which leaked in every early round) into a word-list allow gate that each access tier can turn on; an output guard that checks a model's answer against the passages the Gate retrieved; an advisory detector slot, run by a supervised program whose program and model are pinned by hash in the signed policy. The last two are off by default, and no model ships with the Gate. Standards retrieval over a sealed corpus, with a Rust MCP server.
+- **Audit Trail:** ML-DSA-65 (NIST FIPS-204) signed, hash-only records in an append-only Merkle log with signed checkpoints, a witness in its own Google Cloud project, signing with a managed cloud key, and an in-browser and offline verifier.
 
-**Security first, and proven.** Every LLM risk gets a control in code, an attack test and a published number. Evidence is "aligned with" or "mapped to" a standard, never "compliant" (see the [self-assessment](https://docs.entropa.space/self-assessment)). I came up through security and compliance (SIEM, EDR, vulnerability programs, a HIPAA environment taken to HITRUST certification), so audit trails and honest limits are part of how I build.
+**In progress:** a signed, reproducible release and install proof; Windows and macOS (some Windows code is written and has never been run; a Windows and macOS test workflow is built and waiting for its first run); a signed, installable detector pack; publishing the detector study.
 
-**How it is built.** All of this was done with Claude Code on a $20/month plan, under rules I wrote: forecast first, prove against the forecast. The crew is credited: Mr. Spock (orders and review) and Scotty (builder) are AI sessions, disclosed and reviewed. The earlier Scala/Spark pipeline work is parked, not deleted.
+**What the numbers say, failures included** ([results of record](https://results.entropa.space): every sealed set is run once and then spent)
+- Egress Guard, ten sealed rounds: round 10 missed (6 of 245 secret-shaped texts leaked, one family of malformed shapes, then fixed); round 11 let through none of 330. What it costs is not yet shown on broad business prose: about 25 percent of harmless sentences refused on our development set.
+- Detector study (forecast first, one run per set): a tiny detector caught 5 of 32 held-out attacks. Two larger open detectors caught 25 to 29 of 32 on one set, then flagged about 60 percent of harmless but unusual text (code, encoded text, long documents) on the next. So detectors stay advisory and the Gate decides in code.
+- Limits and gaps are written down: [KNOWN-LIMITS](https://github.com/aimozart/entropa-gate/blob/main/docs/public/KNOWN-LIMITS.md).
 
----
-## Why Rust, and where other languages are used
+**[→ entropa-gate](https://github.com/aimozart/entropa-gate)** (Apache-2.0) · **[results](https://results.entropa.space)** · **[docs](https://docs.entropa.space)** · **[self-assessment of our own estate](https://docs.entropa.space/self-assessment)** · **[entropa.space](https://entropa.space)**
 
-Rust is the key to Entropa. Everything that makes a security decision or signs a record (the ledger, signing and verification, the policy gate, the Egress Guard, access tokens, standards retrieval, the servers) is written in Rust, for four reasons: memory safety by construction (no buffer overflows or use-after-free in safe code), one small static binary that I rebuild reproducibly so you can check it against the source, a strict compiler that pushes whole classes of mistakes to compile time and makes "fail closed" the natural way to write a guard, and predictable speed with no garbage-collector pauses. Other languages play supporting roles only: Python for test runners and analysis scripts, shell for build and packaging, a little JavaScript for the in-browser verifier. By GitHub's count about 84 percent of my Entropa repository is Rust. Safe Rust does not remove logic errors, bad design or weak cryptography choices, and this is a research prototype with no independent review yet; my own sealed tests still find real bugs, and I publish them.
-
-### Earlier work: security engineering and Entropa
-The sections below are earlier work: defensive security, threat hunting and Entropa, a post-quantum tamper-evident audit trail. They stay here because they show how I verify things.
-
-### ⚡ Start here: 9 things worth your time (each one is a click)
-
-1. **[Auditing the auditor](https://github.com/aimozart/entropa-public/blob/rust-archive/ANALYSIS_NOTES.md)**: documented blind spots of automated review, each with a command anyone can run to check.
-2. **[Official NIST FIPS-204 (ML-DSA) known-answer tests](https://github.com/aimozart/entropa-public/blob/rust-archive/crates/core/tests/nist_kat.rs)**: standard test vectors verified byte for byte.
-3. **[A public incident log](https://github.com/aimozart/entropa-public/blob/rust-archive/OBSERVABILITY.md)**: every bug with its root cause next to the guardrail that now prevents it, including my own mistakes.
-4. **[Verify it without trusting me](https://github.com/aimozart/entropa-public/blob/rust-archive/VERIFICATION.md)**: how to independently check a receipt, run against a live production receipt before it was written down.
-5. **[Secret-scanning gate](https://github.com/aimozart/entropa-public/blob/rust-archive/scripts/security/secret-scan.sh)** with the written policy in **[SECURITY.md](https://github.com/aimozart/entropa-public/blob/rust-archive/SECURITY.md)**: gitleaks before any public push.
-6. **[Automated pipelines](https://github.com/aimozart/entropa-public/tree/main/.github/workflows)**: CI, CodeQL, dependency review, Dependabot, and a CD workflow that deploys to GKE only after CI passes.
-7. **[Trusted Publisher on crates.io](https://github.com/aimozart/entropa-public/blob/rust-archive/.github/workflows/publish.yml)**: my Rust crates (**[entropa-core](https://crates.io/crates/entropa-core)**, **[entropa-node](https://crates.io/crates/entropa-node)**) publish through GitHub OIDC, so there is no long-lived token anywhere. Secretless by design.
-8. **Kubernetes, observability and identity as code**: a **[Helm chart with autoscaling](https://github.com/aimozart/entropa-public/tree/main/helm/entropa)** for the Java (Spring Boot) microservices on GKE, the **[Prometheus, Loki, Tempo and Grafana configuration](https://github.com/aimozart/entropa-public/tree/main/observability)**, and the **[Keycloak OAuth2/JWT realm](https://github.com/aimozart/entropa-public/tree/main/security/keycloak)**.
-9. **Built on a $20-a-month AI plan, funded by a Google for Startups grant**: **[Entropa](https://entropa.space)** was built end to end by directing AI tools under rules I wrote (test first, forecast then prove): method over budget. Awarded a **Google for Startups Cloud Program grant ($2,000 in credits)**.
-
-*Entropa is designed and directed by me and built with AI coding assistance under rules I wrote. The numbers and links above are checkable; that is the point.*
+**How it is built.** All of this was done with Claude Code on a $20/month plan, under rules I wrote: forecast first, test first, prove against the forecast, publish the failures. I direct AI sessions as a managed team and verify independently; the crew is credited in the commits (Mr. Spock and Scotty are AI sessions, disclosed). Awarded a **Google for Startups Cloud Program grant** (credits for cloud infrastructure). The earlier Scala/Spark pipeline work is parked as a closed case study.
 
 ---
+
+### Why Rust, and where other languages are used
+Everything that makes a security decision or signs a record (the ledger, signing and verification, the policy gate, the Egress Guard, access tokens, retrieval, the servers) is Rust: memory safety by construction, one static binary, predictable behaviour under load, and a small trusted core that is feasible to review. Python and FastAPI where they are the right tool (evaluation harnesses, small services): the right language per job.
+
+### Start here
+1. **[Results of record](https://results.entropa.space)**: 21 rows, failed bars listed next to passes.
+2. **[KNOWN-LIMITS](https://github.com/aimozart/entropa-gate/blob/main/docs/public/KNOWN-LIMITS.md)** and the **[threat model](https://github.com/aimozart/entropa-gate/blob/main/docs/public/THREAT-MODEL.md)**: what is not done, not tested or not decided.
+3. **[The signature crates](https://github.com/aimozart/entropa-public)**, **entropa-core** and **entropa-node**: published on crates.io through Trusted Publishing (GitHub OIDC, no stored tokens), with ML-DSA checked byte for byte against NIST's official test vectors.
+4. **[Self-assessment of our own estate](https://docs.entropa.space/self-assessment)**: a control-by-control assessment with the gaps listed first. Aligned with and mapped to standards, never "compliant" or "certified".
+5. **[MegaMart](https://github.com/aimozart/MegaMart)**: an open data lakehouse end to end (Spark, Iceberg, MLflow), earlier work.
+
+---
+
 ### Security background: find and contain threats
-
-My strongest work has been defensive security: running a **SIEM** (LogRhythm), triaging and containing threats with **CrowdStrike EDR** across a global fleet, building a vulnerability-scanning program from scratch (**OpenVAS**, Qualys), and analyzing network traffic with **Wireshark**. **Threat hunting is my favorite part of the job.** I taught myself most of it, and I come from healthcare, so I also know how a security finding becomes a reportable **HIPAA** breach.
-
----
-### Now: hands-on threat hunting and cloud security
-
-Studying and practicing, not yet claimed as professional experience: network threat hunting and forensics (Wireshark, Zeek, RITA, MITRE ATT&CK), AWS security (GuardDuty, CloudTrail, Security Hub), and building a hunt-and-report capstone for a fictional healthcare organization with a HIPAA breach-assessment layer. Results will be posted here only when they are measured.
+My strongest earlier work was defensive security: running a **SIEM** (LogRhythm), triaging and containing threats with **CrowdStrike EDR** across a global fleet, building a vulnerability-scanning program from scratch (**OpenVAS**, Qualys), and analyzing network traffic with **Wireshark**. I come from healthcare, so I also know how a security finding becomes a reportable **HIPAA** breach. Studying and practicing, not yet claimed as professional experience: network threat hunting and forensics (Wireshark, Zeek, RITA, MITRE ATT&CK) and AWS security.
 
 ---
+
 ### How I work
+**Evidence over assertion.** I check my own claims and correct them in public. The results page lists every failed bar next to the passes.
 
-**Evidence over assertion.** I check my own claims and correct them in public. The [results page](https://results.entropa.space) lists every failed bar next to the passes.
-
-**Test first, deterministic by default.** Forecast the outcome, pin every input, confirm a test fails for the stated reason before writing the code, then prove the result against the forecast.
-
----
-### 🔐 Entropa: a post-quantum, tamper-evident audit trail
-
-Designed and directed by me, built with AI coding assistance under rules I wrote (test-first changes, secret scanning, human approval before irreversible actions).
-
-**[→ entropa-public](https://github.com/aimozart/entropa-public)** · **[entropa.space](https://entropa.space)**
-
-- Rust implementation: **229 passing automated tests, 0 failures** across the full workspace (run on 2026-10-17; the public archive branch runs 106 of them), official NIST FIPS-204 ACVP known-answer vectors verified byte for byte, JSON contract tests, lease lifecycle tests with a fake store and clock
-- gitleaks in pre-commit and CI (**0 real leaks across the full history**), CodeQL, Dependabot, and a **public incident log** where every bug lists its root cause next to the guardrail that now prevents it
-- Current system: a Rust, serverless ledger on Cloud Run that signs every AI decision with a KMS-held ML-DSA-65 key, signed ledgers, an independent witness on AWS (the earlier Azure witness was retired), public explorers, and a [results page](https://results.entropa.space) of sealed test runs with the failures included; it replaced an earlier Java / Spring / Kafka / Kubernetes version, now archived; the app side (Entropa Gate) runs on your own Linux machine with your own keys
+**Test first, deterministic by default.** Forecast the outcome, pin every input, confirm a test fails for the stated reason before writing the code, then prove the result against the forecast. Enforcement lives in code, never in a prompt alone.
 
 ---
+
 ### Background: 12+ years of enterprise systems, security and compliance
 
 | Where | What |
@@ -86,9 +71,10 @@ Designed and directed by me, built with AI coding assistance under rules I wrote
 Full history: [Résumé](https://entropa.space/hire).
 
 ---
+
 ### Open to
 
-**Remote or Phoenix** roles as an **AI Engineer / Orchestrator**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Phoenix, AZ.
+**Remote or Phoenix** roles as an **AI Engineer – Security**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Phoenix, AZ.
 
 **[→ Résumé + contact](https://entropa.space/hire)**
 
