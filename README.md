@@ -31,7 +31,7 @@ Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail
 
 **[→ entropa-gate](https://github.com/aimozart/entropa-gate)** (Apache-2.0) · **[results](https://results.entropa.space)** · **[docs](https://docs.entropa.space)** · **[self-assessment of our own estate](https://docs.entropa.space/self-assessment)** · **[entropa.space](https://entropa.space)**
 
-**How it is built.** All of this was done with Claude Code on a $20/month plan, under rules I wrote: forecast first, test first, prove against the forecast, publish the failures. I direct AI sessions as a managed team and verify independently; the crew is credited in the commits (Mr. Spock and Scotty are AI sessions, disclosed). Awarded a **Google for Startups Cloud Program grant** (credits for cloud infrastructure). The earlier Scala/Spark pipeline work is parked as a closed case study.
+**How it is built.** All of this was done with Claude Code on a $20/month plan, under rules I wrote: forecast first, test first, prove against the forecast, publish the failures. I direct AI sessions as a managed team and verify independently; the crew is credited in the commits (Mr. Spock, Mr. Scotty and Mr. Sulu are AI sessions, disclosed). Awarded a **Google for Startups Cloud Program grant** (credits for cloud infrastructure). The earlier Scala/Spark pipeline work is parked as a closed case study.
 
 ---
 
@@ -74,7 +74,7 @@ Full history: [Résumé](https://entropa.space/hire).
 
 ### Open to
 
-**Remote or Phoenix** roles as an **AI Engineer – Security**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Phoenix, AZ.
+**100% remote only** roles as an **AI Engineer – Security**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Based in Phoenix, AZ; fully remote work only.
 
 **[→ Résumé + contact](https://entropa.space/hire)**
 
