@@ -13,6 +13,8 @@
 ## Verify, don't trust
 AI systems are being trusted with decisions about people's money, health, work and safety, and almost no one outside the vendor can check what they did or why. I think that is dangerous. **[Entropa](https://entropa.space)** is my answer: tools that limit what an AI can read and send, and a post-quantum-signed, tamper-evident record of every decision that anyone can verify offline. It is free and open source, and I publish the results, including every failure, because public safety needs proof, not promises.
 
+- **Published on crates.io with Trusted Publishing (GitHub OIDC, no stored tokens):** [`entropa-core`](https://crates.io/crates/entropa-core) and [`entropa-node`](https://crates.io/crates/entropa-node).
+
 ---
 
 ### What I am building: Entropa Gate and Audit Trail
