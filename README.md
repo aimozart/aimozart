@@ -74,7 +74,7 @@ Full history: [Résumé](https://entropa.space/hire).
 
 ### Open to
 
-**100% remote only** roles as an **AI Engineer – Security**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Based in Phoenix, AZ; fully remote work only.
+**100% remote only** roles as an **AI Engineer – Security**: building agentic systems with guardrails, evaluation and signed audit trails, especially where security and compliance matter. Full-time or contract. Based in Phoenix, AZ; 100% remote only, and open to relocating only if the employer covers and pays for the whole move.
 
 **[→ Résumé + contact](https://entropa.space/hire)**
 
