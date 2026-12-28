@@ -2,7 +2,7 @@
 
 ### Scott Baker · aimozart
 
-**AI Engineer – Security: agentic systems with guardrails, evaluation and signed audit trails · IT, security and regulated data** · 12+ years in enterprise IT, security and compliance
+**AI Engineer – Security: agentic systems with guardrails, evaluation and PQC-signed (ML-DSA-65) audit trails · IT, security and regulated data** · 12+ years in enterprise IT, security and compliance
 
 `Databricks Certified Associate Developer for Apache Spark (Scala)` · `AWS Solutions Architect – Associate` · `SCCM Administration certificate`
 
@@ -20,7 +20,7 @@ Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail
 
 **Built, and tested on our own sealed sets**
 - **Gate:** a Cedar policy gate with signed human approvals for hard actions; signed access tokens and tiers with two-person change control; an Egress Guard rebuilt from pattern matching (which leaked in every early round) into a word-list allow gate that each access tier can turn on; an output guard that checks a model's answer against the passages the Gate retrieved; an advisory detector slot, run by a supervised program whose program and model are pinned by hash in the signed policy. The last two are off by default, and no model ships with the Gate. Standards retrieval over a sealed corpus, with a Rust MCP server, and a "try the gate" HTTP service. The detector runner kills a detector that misses its deadline and caps its memory (Linux only).
-- **Audit Trail:** ML-DSA-65 (NIST FIPS-204) signed, hash-only records in an append-only Merkle log with signed checkpoints, a witness in its own Google Cloud project, signing with a managed cloud key, and an in-browser and offline verifier.
+- **Audit Trail:** post-quantum (PQC) signed, ML-DSA-65 (NIST FIPS 204), hash-only records in an append-only Merkle log with signed checkpoints, a witness in its own Google Cloud project, signing with a managed cloud key, and an in-browser and offline verifier.
 
 **In progress:** a signed, reproducible release and install proof; full Windows and macOS support (a six-crate slice now builds and passes its tests on public Windows and macOS runners, after two faults those runs found were fixed; key files are still refused off Unix, and neither platform is listed as supported); a signed, installable detector pack.
 
