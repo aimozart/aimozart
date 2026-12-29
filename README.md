@@ -33,9 +33,12 @@ Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail
 
 **[→ entropa-gate](https://github.com/aimozart/entropa-gate)** (Apache-2.0) · **[results](https://results.entropa.space)** · **[docs](https://docs.entropa.space)** · **[self-assessment of our own estate](https://docs.entropa.space/self-assessment)** · **[entropa.space](https://entropa.space)**
 
-**How it is built.** All of this was done with Claude Code on a $20/month plan, under rules I wrote: forecast first, test first, prove against the forecast, publish the failures. I direct AI sessions as a managed team and verify independently; the crew is credited in the commits (Mr. Spock, Mr. Scotty, Mr. Sulu and Uhura are AI sessions, disclosed). Awarded a **Google for Startups Cloud Program grant** (credits for cloud infrastructure). The earlier Scala/Spark pipeline work is parked as a closed case study.
+**How it is built.** All of this was done with Claude Code, starting on a $20/month plan and moving up to the Max plan when the work outgrew it (start small, move higher only as needed), under rules I wrote: forecast first, test first, prove against the forecast, publish the failures. I direct AI sessions as a managed team and verify independently; the crew is credited in the commits (Mr. Spock, Mr. Scotty, Mr. Sulu and Uhura are AI sessions, disclosed). Awarded a **Google for Startups Cloud Program grant** (credits for cloud infrastructure). The earlier Scala/Spark pipeline work is parked as a closed case study.
 
 ---
+
+### How we work
+Forecast first where possible, failing tests first, sealed sets run once, failures published: [the method](https://entropa.space/method). Four more crates (`entropa-egress`, `entropa-witness`, `entropa-approvals`, `entropa-winsec`) are planned and not yet published.
 
 ### Why Rust, and where other languages are used
 Everything that makes a security decision or signs a record (the ledger, signing and verification, the policy gate, the Egress Guard, access tokens, retrieval, the servers) is Rust: memory safety by construction, one static binary, predictable behaviour under load, and a small trusted core that is feasible to review. Python and FastAPI where they are the right tool (evaluation harnesses, small services): the right language per job.
