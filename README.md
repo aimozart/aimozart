@@ -27,7 +27,8 @@ Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail
 **In progress:** a signed, reproducible release and install proof; full Windows and macOS support (a six-crate slice now builds and passes its tests on public Windows and macOS runners, after two faults those runs found were fixed; key files are still refused off Unix, and neither platform is listed as supported); a signed, installable detector pack.
 
 **What the numbers say, failures included** ([results of record](https://results.entropa.space): every sealed set is run once and then spent)
-- Egress Guard, eleven sealed rounds. With the optional word-list gate on (off by default): round 10 missed (6 of 245 secret-shaped texts leaked, one family of malformed shapes, then fixed); round 11 let through none of 330. On the default engine, round 12 did not block 132 of 278 secrets (the bar was 0). What it costs is not yet shown on broad business prose: about 25 percent of harmless sentences refused on our development set.
+- Egress Guard, twelve sealed rounds. With the optional word-list gate on (off by default): round 10 missed (6 of 245 secret-shaped texts leaked, one family of malformed shapes, then fixed); round 11 let through none of 330. On the default engine, round 12 did not block 132 of 278 secrets (the bar was 0). What it costs is not yet shown on broad business prose: about 25 percent of harmless sentences refused on our development set.
+- Ledger tamper, one sealed round (L1): the bar was zero changed ledgers or anchors accepted; 4 of 268 were accepted, all of them spacing edits, with no record, signature or value changed. Bar not met.
 - Detector study (forecast first, one run per set): a tiny detector caught 5 of 32 held-out attacks. Two larger open detectors caught 25 to 29 of 32 on one set, then flagged about 60 percent of harmless but unusual text (code, encoded text, long documents) on the next. So detectors stay advisory and the Gate decides in code.
 - Limits and gaps are written down: [KNOWN-LIMITS](https://github.com/aimozart/entropa-gate/blob/main/docs/public/KNOWN-LIMITS.md).
 
@@ -44,7 +45,7 @@ Forecast first where possible, failing tests first, sealed sets run once, failur
 Everything that makes a security decision or signs a record (the ledger, signing and verification, the policy gate, the Egress Guard, access tokens, retrieval, the servers) is Rust: memory safety by construction, one static binary, predictable behaviour under load, and a small trusted core that is feasible to review. Python and FastAPI where they are the right tool (evaluation harnesses, small services): the right language per job.
 
 ### Start here
-1. **[Results of record](https://results.entropa.space)**: 25 rows, failed bars listed next to passes.
+1. **[Results of record](https://results.entropa.space)**: 28 runs, 144 bars, 29 failed bars, listed next to the passes.
 2. **[KNOWN-LIMITS](https://github.com/aimozart/entropa-gate/blob/main/docs/public/KNOWN-LIMITS.md)** and the **[threat model](https://github.com/aimozart/entropa-gate/blob/main/docs/public/THREAT-MODEL.md)**: what is not done, not tested or not decided.
 3. **[The signature crates](https://github.com/aimozart/entropa-public)**, **entropa-core** and **entropa-node**: published on crates.io through Trusted Publishing (GitHub OIDC, no stored tokens), with ML-DSA checked byte for byte against NIST's official test vectors.
 4. **[Self-assessment of our own estate](https://docs.entropa.space/self-assessment)**: a control-by-control assessment with the gaps listed first. Aligned with and mapped to standards, never "compliant" or "certified".
