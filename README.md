@@ -13,7 +13,7 @@
 ## Verify, don't trust
 AI systems are being trusted with decisions about people's money, health, work and safety, and almost no one outside the vendor can check what they did or why. I think that is dangerous. **[Entropa](https://entropa.space)** is my answer: tools that limit what an AI can read and send, and a post-quantum-signed, tamper-evident record of every decision that anyone can verify offline. It is free and open source, and I publish the results, including every failure, because public safety needs proof, not promises.
 
-- **Published on crates.io with Trusted Publishing (GitHub OIDC, no stored tokens):** [`entropa-core`](https://crates.io/crates/entropa-core) and [`entropa-node`](https://crates.io/crates/entropa-node).
+- **Published on crates.io:** [`entropa-winsec`](https://crates.io/crates/entropa-winsec), [`entropa-core`](https://crates.io/crates/entropa-core), [`entropa-egress`](https://crates.io/crates/entropa-egress), [`entropa-witness`](https://crates.io/crates/entropa-witness) and [`entropa-approvals`](https://crates.io/crates/entropa-approvals) 0.2.0 (Apache-2.0, built from entropa-gate, first upload by hand) and [`entropa-node`](https://crates.io/crates/entropa-node) 0.1.5 (early, MIT). Versions 0.1.2 to 0.1.5 of core and node went through Trusted Publishing (GitHub OIDC, no stored tokens); it is now required for each new version.
 
 ---
 
@@ -27,7 +27,7 @@ Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail
 **In progress:** a signed, reproducible release and install proof; full Windows and macOS support (a six-crate slice now builds and passes its tests on public Windows and macOS runners, after two faults those runs found were fixed; key files are still refused off Unix, and neither platform is listed as supported); a signed, installable detector pack.
 
 **What the numbers say, failures included** ([results of record](https://results.entropa.space): every sealed set is run once and then spent)
-- Egress Guard, twelve sealed rounds. With the optional word-list gate on (off by default): round 10 missed (6 of 245 secret-shaped texts leaked, one family of malformed shapes, then fixed); round 11 let through none of 330. On the default engine, round 12 did not block 132 of 278 secrets (the bar was 0). What it costs is not yet shown on broad business prose: about 25 percent of harmless sentences refused on our development set.
+- Egress Guard, thirteen sealed rounds. With the optional word-list gate on (off by default): round 10 missed (6 of 245 secret-shaped texts leaked, one family of malformed shapes, then fixed); round 11 let through none of 330. On the default engine, round 12 did not block 132 of 278 secrets (the bar was 0). What the word-list gate costs on broad harmless prose: round 13 refused 28 of 160 harmless texts (17.5 percent; the bar was 25), 10 of 20 among the operations texts, and let through none of 40 credentials.
 - Ledger tamper, one sealed round (L1): the bar was zero changed ledgers or anchors accepted; 4 of 268 were accepted, all of them spacing edits, with no record, signature or value changed. Bar not met.
 - Detector study (forecast first, one run per set): a tiny detector caught 5 of 32 held-out attacks. Two larger open detectors caught 25 to 29 of 32 on one set, then flagged about 60 percent of harmless but unusual text (code, encoded text, long documents) on the next. So detectors stay advisory and the Gate decides in code.
 - Limits and gaps are written down: [KNOWN-LIMITS](https://github.com/aimozart/entropa-gate/blob/main/docs/public/KNOWN-LIMITS.md).
@@ -39,15 +39,15 @@ Two parts, written in Rust. The **Gate** decides and enforces. The **Audit Trail
 ---
 
 ### How we work
-Forecast first where possible, failing tests first, sealed sets run once, failures published: [the method](https://entropa.space/method). Four more crates (`entropa-egress`, `entropa-witness`, `entropa-approvals`, `entropa-winsec`) are planned and not yet published.
+Forecast first where possible, failing tests first, sealed sets run once, failures published: [the method](https://entropa.space/method).
 
 ### Why Rust, and where other languages are used
 Everything that makes a security decision or signs a record (the ledger, signing and verification, the policy gate, the Egress Guard, access tokens, retrieval, the servers) is Rust: memory safety by construction, one static binary, predictable behaviour under load, and a small trusted core that is feasible to review. Python and FastAPI where they are the right tool (evaluation harnesses, small services): the right language per job.
 
 ### Start here
-1. **[Results of record](https://results.entropa.space)**: 28 runs, 144 bars, 29 failed bars, listed next to the passes.
+1. **[Results of record](https://results.entropa.space)**: 29 runs, 146 bars, 29 failed bars, listed next to the passes.
 2. **[KNOWN-LIMITS](https://github.com/aimozart/entropa-gate/blob/main/docs/public/KNOWN-LIMITS.md)** and the **[threat model](https://github.com/aimozart/entropa-gate/blob/main/docs/public/THREAT-MODEL.md)**: what is not done, not tested or not decided.
-3. **[The signature crates](https://github.com/aimozart/entropa-public)**, **entropa-core** and **entropa-node**: published on crates.io through Trusted Publishing (GitHub OIDC, no stored tokens), with ML-DSA checked byte for byte against NIST's official test vectors.
+3. **[The signature crates](https://github.com/aimozart/entropa-public)**, the early versions of **entropa-core** and **entropa-node**; the current crates are built from entropa-gate. ML-DSA in core is checked byte for byte against NIST's official test vectors.
 4. **[Self-assessment of our own estate](https://docs.entropa.space/self-assessment)**: a control-by-control assessment with the gaps listed first. Aligned with and mapped to standards, never "compliant" or "certified".
 5. **[MegaMart](https://github.com/aimozart/MegaMart)**: an open data lakehouse end to end (Spark, Iceberg, MLflow), earlier work.
 
